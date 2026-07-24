@@ -36,12 +36,12 @@ export default function Hero() {
             <span className="inline-flex items-center gap-[7px]"><MailIcon s={13} />{profile.email}</span>
           </div>
         </div>
-        <div className="min-w-0 shrink-0">
+        <div className="w-full min-w-0 md:w-auto md:shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={profile.portrait}
             alt={profile.name}
-            className="block aspect-3/4 max-h-[420px] w-full max-w-full rounded-2xl border border-border object-cover object-top md:aspect-auto md:h-[400px] md:max-h-none md:w-[300px]"
+            className="block aspect-3/4 max-h-[420px] w-full rounded-2xl border border-border object-cover object-top md:aspect-auto md:h-[400px] md:max-h-none md:w-[300px]"
           />
         </div>
       </div>
