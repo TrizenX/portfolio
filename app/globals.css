@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --fg: #09090b;
+  --muted: #71717a;
+  --muted2: #a1a1aa;
+  --border: #e4e4e7;
+  --card: #ffffff;
+  --accent: #f4f4f5;
+  --grid: rgba(9, 9, 11, 0.06);
+  --btn-bg: #18181b;
+  --btn-fg: #fafafa;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+}
+
+.dark {
+  --bg: #09090b;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --muted2: #71717a;
+  --border: #26262a;
+  --card: #0e0e11;
+  --accent: #1b1b1f;
+  --grid: rgba(255, 255, 255, 0.07);
+  --btn-bg: #fafafa;
+  --btn-fg: #09090b;
+  --nav-bg: rgba(9, 9, 11, 0.75);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-btn-bg: var(--btn-bg);
+  --color-btn-fg: var(--btn-fg);
+  --color-nav: var(--nav-bg);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --animate-rise: rise 0.6s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+/* Grid backdrop behind the hero, faded out with a radial mask. */
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 0%, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 0%, black 30%, transparent 78%);
+}
