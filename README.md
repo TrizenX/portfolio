@@ -1,39 +1,47 @@
-# Portfolio — Next.js + Tailwind CSS
+# Portfolio
 
-Portfolio cá nhân, build bằng Next.js (App Router) và Tailwind CSS v4. Prerender tĩnh hoàn toàn.
+Personal portfolio of **Đinh Minh Trí** — Senior Applied AI Engineer / Senior Full Stack Engineer.
 
-## Chạy local
+Built with [Next.js](https://nextjs.org) (App Router) and [Tailwind CSS v4](https://tailwindcss.com). Fully statically prerendered — no client-side data fetching, no runtime dependencies beyond React.
+
+## Tech
+
+- **Next.js 16** — App Router, static prerendering
+- **Tailwind CSS v4** — CSS-first config, design tokens as theme variables
+- **Geist** — sans + mono typefaces
+- **Dark mode** — class-based, synced with system preference, no flash on load (theme applied by an inline script before first paint)
+
+## Structure
+
+```
+app/
+  layout.tsx        # metadata, fonts, theme-init script
+  page.tsx          # composes the page from sections
+  globals.css       # Tailwind v4 theme: light/dark tokens, keyframes, hero grid
+  icon.svg          # favicon
+components/
+  sections/         # Nav, Hero, Experience, CaseStudies, OpenSource, Skills, Contact, Footer
+  ui.tsx            # shared primitives (Section, JobRow, Bullets, Chip, ...)
+  icons.tsx         # inline SVG icons
+  ThemeToggle.tsx   # dark/light switch (persists to localStorage)
+data/
+  profile.ts        # all page content — edit this to update the site
+```
+
+All content lives in `data/profile.ts`; components are purely presentational.
+
+## Development
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
 ```
-
-Mở http://localhost:3000.
-
-## Build production
 
 ```bash
-npm run build
-npm start
+npm run lint    # ESLint (next/core-web-vitals + next/typescript)
+npm run build   # production build
 ```
-
-## Cấu trúc
-
-- `app/layout.tsx` — root layout, font Geist, script chống flash theme
-- `app/page.tsx` — toàn bộ nội dung trang (Tailwind utility classes)
-- `app/globals.css` — Tailwind v4, design tokens light/dark, hero grid backdrop
-- `components/ThemeToggle.tsx` — nút chuyển dark/light (lưu vào localStorage)
-
-## Assets cần có trong `public/`
-
-- `portrait.png` — ảnh chân dung (đã có)
-- `DinhMinhTri_CV.pdf` — file CV cho nút "Download CV" (**chưa có — cần thêm**)
 
 ## Deploy
 
-Deploy thẳng lên Vercel (khuyến nghị) hoặc bất kỳ host Node nào:
-
-```bash
-npx vercel
-```
+Deploys as-is on [Vercel](https://vercel.com/new) — import the repo and press Deploy. Any Node host works via `npm run build && npm start`.
