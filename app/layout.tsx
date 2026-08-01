@@ -2,23 +2,27 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { profile } from "@/data/profile";
+import { StructuredData } from "@/components/StructuredData";
 import "./globals.css";
 
 const title = `${profile.name} — Senior Applied AI Engineer`;
 const description = `${profile.role}. ${profile.summary}`;
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+// The canonical origin. portfolio.trizenx.com serves the same app, so it must
+// resolve here rather than to whichever hostname happened to serve the request —
+// otherwise the two are duplicates and neither is authoritative.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.trizenx.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
-    type: "website",
+    type: "profile",
+    url: siteUrl,
     images: [profile.portrait],
   },
   twitter: {
@@ -38,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className={`${GeistSans.variable} ${GeistMono.variable} bg-bg font-sans text-fg antialiased transition-colors duration-300 selection:bg-fg selection:text-bg`}
       >
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <StructuredData siteUrl={siteUrl} />
         {children}
       </body>
     </html>

@@ -9,6 +9,7 @@ export const profile = {
   email: "minhtridinh.kayden@gmail.com",
   github: "https://github.com/minhtridinh-kayden",
   linkedin: "https://linkedin.com/in/minhtridinh",
+  org: "https://github.com/TrizenX",
   cvPath: "/DinhMinhTri_CV.pdf",
   portrait: "/portrait.png",
 };
@@ -182,7 +183,9 @@ export const caseStudies: CaseStudy[] = [
 export const openSource = {
   name: "viparse",
   badge: "MIT · PyPI",
-  href: "https://github.com/minhtridinh-kayden/viparse",
+  href: "https://viparse.trizenx.com",
+  repo: "https://github.com/TrizenX/viparse",
+  pypi: "https://pypi.org/project/viparse/",
   description:
     "Vietnamese-first document loader for RAG pipelines. Converts legacy TCVN3/VNI/VISCII encodings to clean Unicode NFC, with diacritic-aware OCR for scanned PDFs and a commercial hosted API on top. Encoding detection uses a syllable-inventory scoring model with confidence thresholds, backed by round-trip verification tests and a corpus of real corrupted files.",
   tags: ["Python", "OCR", "Vietnamese NLP", "RAG"],
