@@ -3,15 +3,13 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { profile } from "@/data/profile";
 import { StructuredData } from "@/components/StructuredData";
+import { siteUrl } from "@/app/site";
 import "./globals.css";
 
 const title = `${profile.name} — Senior Applied AI Engineer`;
 const description = `${profile.role}. ${profile.summary}`;
 
-// The canonical origin. portfolio.trizenx.com serves the same app, so it must
-// resolve here rather than to whichever hostname happened to serve the request —
-// otherwise the two are duplicates and neither is authoritative.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio.trizenx.com";
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
