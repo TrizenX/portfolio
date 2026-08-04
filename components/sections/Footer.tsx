@@ -4,6 +4,7 @@ const links = [
   { label: "GitHub", href: profile.github, external: true },
   { label: "LinkedIn", href: profile.linkedin, external: true },
   { label: "Email", href: `mailto:${profile.email}`, external: false },
+  { label: "TrizenX", href: profile.studio, external: true },
 ];
 
 export default function Footer() {

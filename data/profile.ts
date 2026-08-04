@@ -10,6 +10,11 @@ export const profile = {
   github: "https://github.com/minhtridinh-kayden",
   linkedin: "https://linkedin.com/in/minhtridinh",
   org: "https://github.com/TrizenX",
+  // The studio's site, which is a different destination from `org` above: that
+  // one is the code, this one is the catalogue. trizenx.com links here and
+  // nothing linked back, so a reader who decided the work was credible and
+  // wanted the rest of it had nowhere to click.
+  studio: "https://trizenx.com",
   cvPath: "/DinhMinhTri_CV.pdf",
   portrait: "/portrait.png",
 };
