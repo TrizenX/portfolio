@@ -1,4 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#09090b" />
-  <text x="32" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="600" fill="#fafafa" text-anchor="middle">MT</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- The TrizenX rails, undifferentiated. Every sibling site varies them to
+       say something about itself; this one is the person who is all four, so it
+       takes the grammar intact and drops the colour.
+
+       Grammar shared with the family — rails 4 wide, rx 2, at x = 3 / 10 / 17 /
+       24, spanning y = 4..28. Must match components/BrandMark.tsx.
+
+       The parent mark is four colours and legible against anything. This one is
+       one colour, so it has to be told what to do: a near-black mark vanishes
+       into a dark tab strip, and near-white vanishes into a light one. SVG
+       favicons honour prefers-color-scheme, which is the only reason a
+       monochrome mark can be used here at all. -->
+  <style>
+    .rail { fill: #09090b }
+    @media (prefers-color-scheme: dark) { .rail { fill: #fafafa } }
+  </style>
+  <g class="rail">
+    <rect x="3" y="4" width="4" height="24" rx="2" />
+    <rect x="10" y="4" width="4" height="24" rx="2" />
+    <rect x="17" y="4" width="4" height="24" rx="2" />
+    <rect x="24" y="4" width="4" height="24" rx="2" />
+  </g>
 </svg>
